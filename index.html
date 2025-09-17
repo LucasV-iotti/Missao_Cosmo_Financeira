@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Missão Cosmos: Recuperação Financeira</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="decor" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="planet planet-1"></div>
+    <div class="planet planet-2"></div>
+    <div class="rocket">🚀</div>
+  </div>
+
+  <div class="container">
+    <header class="app-header">
+      <h1>Missão Cosmos: Recuperação Financeira</h1>
+      <p class="subtitle">Complete todos os desafios, some pontos e suba no ranking local!</p>
+    </header>
+
+    <!-- Tela 1: Início -->
+    <section id="tela-1" class="screen active">
+      <div class="card">
+        <h2>Como jogar</h2>
+        <ul class="rules">
+          <li>Você verá até 3 pistas para cada desafio.</li>
+          <li>Se já souber, chute a resposta após a primeira pista para ganhar mais pontos.</li>
+          <li>Errou? Sem problema. Revele a próxima pista e tente novamente.</li>
+          <li>A 3ª pista vale menos pontos, mas ajuda a confirmar.</li>
+        </ul>
+        <p class="note">Pontuação: Pista 1 = +100 • Pista 2 = +60 • Pista 3 = +40</p>
+
+        <form id="player-form" class="form" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="playerName">Nome do(a) piloto</label>
+            <input id="playerName" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="playerCPF">CPF <span class="hint">Usado apenas para ranking local neste dispositivo.</span></label>
+            <input id="playerCPF" name="cpf" type="text" inputmode="numeric" autocomplete="off" />
+          </div>
+          <button class="btn primary" type="submit">Iniciar missão</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tela 2: Jogo -->
+    <section id="tela-2" class="screen">
+      <div class="hud">
+        <span class="badge">Piloto: <strong id="hudName">—</strong></span>
+        <span class="badge">Pontos: <strong id="hudScore">0</strong></span>
+        <span class="badge">Desafio <strong id="hudStage">1</strong>/<strong id="hudTotal">6</strong></span>
+      </div>
+
+      <div class="card game">
+        <h3 class="question-title" id="t2-title">—</h3>
+        <ul class="hints">
+          <li id="hint1" class="hint">—</li>
+          <li id="hint2" class="hint hidden">—</li>
+          <li id="hint3" class="hint hidden">—</li>
+        </ul>
+
+        <div class="answer-area">
+          <label for="answerInput" class="sr-only">Digite sua resposta</label>
+          <input id="answerInput" type="text" placeholder="Digite sua resposta" />
+
+          <div class="buttons-row">
+            <button id="btnTry" class="btn success" type="button">Chutar resposta</button>
+            <button id="btnNextHint" class="btn ghost" type="button">Mostrar próxima pista</button>
+          </div>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+          <div class="controls">
+            <button id="btnNextQuestion" class="btn primary hidden" type="button">Próximo desafio ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela 3: Resultados -->
+    <section id="tela-3" class="screen">
+      <div class="card">
+        <h3>Resultados da missão</h3>
+        <p class="summary">
+          Piloto: <strong id="resName">—</strong> • CPF: <strong id="resCPF">—</strong> • Pontos: <strong id="resScore">0</strong>
+        </p>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pergunta</th>
+                <th>Seu acerto</th>
+                <th>Pista</th>
+                <th>Pontos</th>
+                <th>Feedback</th>
+              </tr>
+            </thead>
+            <tbody id="resTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="ranking">
+          <h4>Ranking local (Top 5)</h4>
+          <ol id="rankingList" class="ranking-list"></ol>
+        </div>
+
+        <div class="controls">
+          <button id="btnReplay" class="btn primary" type="button">Jogar novamente</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">© 2025 • Missão Cosmos — Treinamento de Recuperação Financeira</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
